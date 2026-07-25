@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -34,7 +35,7 @@ export default function OrderDetailPage() {
     setOrderLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/${orderId}`,
+        `${API_BASE_URL}/order/${orderId}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
 

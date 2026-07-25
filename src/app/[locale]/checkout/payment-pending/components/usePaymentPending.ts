@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import axios from "axios";
@@ -66,7 +67,7 @@ export function usePaymentPending() {
 
     try {
       const res = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/${id}`,
+        `${API_BASE_URL}/order/${id}`,
         {
           headers: getAuthHeaders(),
           timeout: API_TIMEOUT,
@@ -103,7 +104,7 @@ export function usePaymentPending() {
         if (mountedRef.current) setStatus(t("payment_creating"));
 
         const res = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/qpay/create`,
+          `${API_BASE_URL}/qpay/create`,
           { orderId: id, amount },
           {
             headers: getAuthHeaders(),
@@ -186,7 +187,7 @@ export function usePaymentPending() {
     const check = async () => {
       try {
         const res = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/qpay/check`,
+          `${API_BASE_URL}/qpay/check`,
           { invoiceId },
           { headers: getAuthHeaders(), timeout: API_TIMEOUT }
         );

@@ -2,6 +2,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
@@ -62,7 +63,7 @@ export function QPayPaymentBlock({
     setChecking(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/qpay/check`,
+        `${API_BASE_URL}/qpay/check`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

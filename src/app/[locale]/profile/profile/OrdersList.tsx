@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -53,7 +54,7 @@ export const OrdersList = () => {
   const fetchOrders = async (): Promise<OrderListItem[]> => {
     if (!userId || !token) return [];
     const res = await axios.get(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/user/${userId}`,
+      `${API_BASE_URL}/order/user/${userId}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
     const payload = res.data;

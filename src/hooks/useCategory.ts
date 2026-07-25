@@ -1,4 +1,5 @@
 // src/hooks/useCategory.ts
+import { API_BASE_URL } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Datas } from "@/type/type";
@@ -9,7 +10,7 @@ export function useCategory() {
     queryKey: ["category"],
     queryFn: async () => {
       const { data } = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category`
+        `${API_BASE_URL}/category`
       );
       return sanitizeCategoryList(Array.isArray(data) ? data : []);
     },

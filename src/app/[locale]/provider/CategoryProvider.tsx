@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import axios from "axios";
+import { api } from "@/lib/api";
 import { Datas } from "@/type/type";
 
 type CategoryContextType = {
@@ -25,9 +25,7 @@ export const CategoryProvider = ({
 
   const getData = async () => {
     try {
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category`
-      );
+      const response = await api.get(`/category`);
       setCategory(response.data);
     } catch (error) {
       // console.error("Error fetching categories:", error);

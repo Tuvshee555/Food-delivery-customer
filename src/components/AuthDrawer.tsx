@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import React, { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -38,7 +39,7 @@ export default function AuthDrawer({
 
     setLoading(true);
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/email/send-otp`,
+      `${API_BASE_URL}/email/send-otp`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -83,7 +84,7 @@ export default function AuthDrawer({
     if (!normalizedEmail) return;
 
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/email/verify-otp`,
+      `${API_BASE_URL}/email/verify-otp`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

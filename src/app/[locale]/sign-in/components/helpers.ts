@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { API_BASE_URL } from "@/lib/api";
 import { toast } from "sonner";
 import { FacebookAuthResponse, GoogleLoginPayload } from "./type";
 
@@ -22,7 +23,7 @@ export const googleLogin = async (
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/google`,
+      `${API_BASE_URL}/user/auth/google`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -58,7 +59,7 @@ export const facebookLogin = async (
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/facebook`,
+      `${API_BASE_URL}/user/auth/facebook`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -95,7 +96,7 @@ export const guestLogin = async (
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/guest`,
+      `${API_BASE_URL}/user/guest`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

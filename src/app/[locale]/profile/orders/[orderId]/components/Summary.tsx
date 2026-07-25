@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import axios from "axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -26,7 +27,7 @@ export const Summary = ({
   const handleCancel = async () => {
     try {
       await axios.patch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/${order.id}`,
+        `${API_BASE_URL}/order/${order.id}`,
         { status: "CANCELLED" },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -44,11 +45,23 @@ export const Summary = ({
     router.push(`/${locale}/food?reorder=${order.id}`);
   };
 
+  const deliveryFee =
+    typeof order.deliveryFee === "number" ? order.deliveryFee : 0;
+  const itemsTotal =
+    typeof order.totalPrice === "number"
+      ? Math.max(order.totalPrice - deliveryFee, 0)
+      : 0;
+
   return (
     <div className="bg-card p-5 rounded-xl border border-border">
       <div className="flex justify-between text-sm text-muted-foreground mb-3">
         <span>{t("order_food_total")}</span>
-        <span>{order.totalPrice.toLocaleString()}₮</span>
+        <span>{itemsTotal.toLocaleString()}₮</span>
+      </div>
+
+      <div className="flex justify-between text-sm text-muted-foreground mb-3">
+        <span>{t("delivery_fee")}</span>
+        <span>{deliveryFee.toLocaleString()}₮</span>
       </div>
 
       <div className="border-t border-border my-4" />

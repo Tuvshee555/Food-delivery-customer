@@ -24,9 +24,9 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const brandDescription =
     locale === "mn"
-      ? "Спорт хэв маягийг өдөр тутамд тань тохирсон чанартай загвараар хүргэнэ."
+      ? "Шинэхэн, амтат хоолыг халуун дулаанаар нь хурдан шуурхай хүргэнэ."
       : locale === "ko"
-      ? "퍼포먼스 감성의 의류를 빠르고 신뢰성 있게 전달합니다."
+      ? "신선하고 맛있는 음식을 뜨겁게, 빠르고 안정적으로 배달합니다."
       : t("footer_brand_description");
 
   const go = (path: string) => {

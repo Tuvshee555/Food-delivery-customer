@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { toast } from "sonner";
 import { FacebookAuthResponse } from "../types";
 
@@ -20,7 +21,7 @@ export const handleFacebookLogin = (
 
       try {
         const result = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/facebook`,
+          `${API_BASE_URL}/user/auth/facebook`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },

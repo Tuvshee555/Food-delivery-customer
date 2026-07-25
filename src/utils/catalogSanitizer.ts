@@ -1,20 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-const DEFAULT_CLOTHING_SIZES = [
-  "XS",
-  "S",
-  "M",
-  "L",
-  "XL",
-  "2XL",
-  "3XL",
-  "4XL",
-];
+// Food has no universal size chart — a dish either defines its own sizes
+// (e.g. "Дунд", "Том") or has none. Empty by design: never fall back to
+// leftover clothing sizes (XS–4XL) on a food menu.
+const DEFAULT_CLOTHING_SIZES: string[] = [];
 
-const CATEGORY_FALLBACKS: Record<string, { categoryName: string; imageUrl: string }> = {
-  d: { categoryName: "Жерси", imageUrl: "/order1.png" },
-  s: { categoryName: "Аксессуар", imageUrl: "/order1.png" },
-};
+// No hardcoded category renames. Categories render exactly as the admin
+// created them (the old Jersey/Accessory fallbacks were fashion-template cruft).
+const CATEGORY_FALLBACKS: Record<string, { categoryName: string; imageUrl: string }> = {};
 
 const PRODUCT_IMAGE_PLACEHOLDER = "/product-image-coming-soon.svg";
 

@@ -7,6 +7,13 @@ export function OrderDetailsCard({ t, order }: any) {
   const formatCurrency = (n?: number | null) =>
     n == null ? "₮0" : `₮${n.toLocaleString()}`;
 
+  const deliveryFee =
+    typeof order?.deliveryFee === "number" ? order.deliveryFee : 0;
+  const itemsSubtotal =
+    typeof order?.totalPrice === "number"
+      ? Math.max(order.totalPrice - deliveryFee, 0)
+      : 0;
+
   const InfoRow = ({
     title,
     children,
@@ -35,9 +42,9 @@ export function OrderDetailsCard({ t, order }: any) {
         />
         <Row
           label={t("product_total")}
-          value={formatCurrency(order.totalPrice)}
+          value={formatCurrency(itemsSubtotal)}
         />
-        <Row label={t("delivery_fee")} value="₮0" />
+        <Row label={t("delivery_fee")} value={formatCurrency(deliveryFee)} />
 
         <div className="border-t pt-3 flex justify-between text-base font-semibold">
           <span>{t("total")}</span>
@@ -59,6 +66,7 @@ export function OrderDetailsCard({ t, order }: any) {
                 <p className="font-medium">{item.food.foodName}</p>
                 <p className="text-sm text-muted-foreground">
                   {t("quantity")}: {item.quantity}
+                  {item.size ? ` · ${item.size}` : ""}
                 </p>
               </div>
             </div>

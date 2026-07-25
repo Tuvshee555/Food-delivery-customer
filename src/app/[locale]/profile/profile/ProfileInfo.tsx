@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -54,7 +55,7 @@ export const ProfileInfo = () => {
     if (!userId || !token) return;
 
     axios
-      .get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/${userId}`, {
+      .get(`${API_BASE_URL}/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -88,7 +89,7 @@ export const ProfileInfo = () => {
     try {
       setLoading(true);
       await axios.put(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/${userId}`,
+        `${API_BASE_URL}/user/${userId}`,
         form,
         { headers: { Authorization: `Bearer ${token}` } }
       );

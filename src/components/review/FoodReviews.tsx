@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
 
@@ -102,7 +103,7 @@ export const FoodReviews = ({ foodId }: { foodId: string }) => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/review/food/${foodId}`,
+        `${API_BASE_URL}/review/food/${foodId}`,
         {
           cache: "no-store",
         },

@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -39,12 +40,12 @@ export function CategoryFilterSheet({
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/category`)
+    fetch(`${API_BASE_URL}/category`)
       .then((r) => r.json())
       .then((d) => Array.isArray(d) && setRawCategories(d))
       .catch(() => {});
 
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/food`)
+    fetch(`${API_BASE_URL}/food`)
       .then((r) => r.json())
       .then((d) => Array.isArray(d) && setAllCount(d.length))
       .catch(() => {});

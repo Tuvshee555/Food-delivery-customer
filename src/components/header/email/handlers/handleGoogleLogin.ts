@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { toast } from "sonner";
 import { GooglePayload } from "../types";
 import { saveAuth } from "@/utils/auth";
@@ -16,7 +17,7 @@ export const handleGoogleLogin = async (
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/auth/google`,
+      `${API_BASE_URL}/user/auth/google`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

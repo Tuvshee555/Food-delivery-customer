@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -20,6 +21,7 @@ export type PaymentMethod = "QPAY" | "BANK" | "COD" | "LEMON" | null;
 export type CartItem = {
   foodId?: string;
   quantity: number;
+  selectedSize?: string | null;
   food?: {
     id?: string;
     price?: number;
@@ -77,7 +79,7 @@ export function useCheckout(cart: CartItem[]) {
     initialLoadRef.current = true;
 
     axios
-      .get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/${userId}`, {
+      .get(`${API_BASE_URL}/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
@@ -115,7 +117,7 @@ export function useCheckout(cart: CartItem[]) {
     saveTimerRef.current = window.setTimeout(async () => {
       try {
         await axios.put(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/${userId}`,
+          `${API_BASE_URL}/user/${userId}`,
           {
             deliveryZone: form.deliveryZone ?? "UB",
             firstName: form.firstName ?? "",
@@ -190,6 +192,7 @@ export function useCheckout(cart: CartItem[]) {
         .map((i) => ({
           foodId: i.food?.id ?? i.foodId ?? null,
           quantity: Number(i.quantity) || 0,
+          size: i.selectedSize ?? null,
         }))
         .filter((i) => i.foodId && i.quantity > 0);
 
@@ -208,7 +211,7 @@ export function useCheckout(cart: CartItem[]) {
       const idempotencyKey = createIdempotencyKey();
 
       const res = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/order`,
+        `${API_BASE_URL}/order`,
         {
           items: normalizedItems,
           totalPrice,
@@ -277,7 +280,7 @@ export function useCheckout(cart: CartItem[]) {
           });
 
           const lemonRes = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/lemon/checkout`,
+            `${API_BASE_URL}/payment/lemon/checkout`,
             {
               orderId: returnedOrderId,
               variantId: variantFromEnv,

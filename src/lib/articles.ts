@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 export type Article = {
   id: string;
   title: string;
@@ -49,7 +50,7 @@ const mapArticle = (item: any): Article | null => {
 };
 
 export async function fetchArticles(): Promise<Article[]> {
-  const base = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const base = API_BASE_URL;
   if (!base) return [];
 
   const endpoints = ["/blog", "/blogs", "/article", "/articles", "/post", "/posts"];

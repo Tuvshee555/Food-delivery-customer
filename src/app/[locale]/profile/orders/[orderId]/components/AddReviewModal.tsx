@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
@@ -44,7 +45,7 @@ export const AddReviewModal = ({
       form.append("file", file);
 
       // ✅ your backend already has /upload route
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/upload`, {
+      const res = await fetch(`${API_BASE_URL}/upload`, {
         method: "POST",
         body: form,
       });
@@ -67,7 +68,7 @@ export const AddReviewModal = ({
     setSubmitting(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/review/food/${foodId}`,
+        `${API_BASE_URL}/review/food/${foodId}`,
         {
           method: "POST",
           headers: {

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import axios from "axios";
@@ -39,7 +40,7 @@ async function uploadMedia(files: File[]): Promise<string[]> {
   const formData = new FormData();
   files.forEach((f) => formData.append("files", f));
   const res = await axios.post(
-    `${process.env.NEXT_PUBLIC_BACKEND_URL}/upload/media`,
+    `${API_BASE_URL}/upload/media`,
     formData,
     { headers: { "Content-Type": "multipart/form-data" } },
   );
@@ -163,7 +164,7 @@ export const OrderReviewSection = ({ order, token }: Props) => {
       }
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/review/food/${foodId}`,
+        `${API_BASE_URL}/review/food/${foodId}`,
         {
           method: "POST",
           headers: {

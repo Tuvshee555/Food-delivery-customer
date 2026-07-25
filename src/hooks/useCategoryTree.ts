@@ -1,4 +1,5 @@
 // src/hooks/useCategoryTree.ts
+import { API_BASE_URL } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { sanitizeCategory } from "@/utils/catalogSanitizer";
@@ -22,7 +23,7 @@ export function useCategoryTree() {
     queryKey: ["category-tree"],
     queryFn: async () => {
       const { data } = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/category/tree`
+        `${API_BASE_URL}/category/tree`
       );
       return Array.isArray(data) ? data.map(sanitizeNode) : [];
     },

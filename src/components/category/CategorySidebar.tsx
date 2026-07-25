@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
@@ -27,11 +28,11 @@ export const CategorySidebar = ({
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/category`)
+    fetch(`${API_BASE_URL}/category`)
       .then((r) => r.json())
       .then((d) => Array.isArray(d) && setRawCategories(d));
 
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/food`)
+    fetch(`${API_BASE_URL}/food`)
       .then((r) => r.json())
       .then((d) => Array.isArray(d) && setAllCount(d.length));
   }, []);

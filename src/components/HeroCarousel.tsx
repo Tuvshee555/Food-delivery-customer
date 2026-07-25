@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { Fragment, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
@@ -9,67 +9,94 @@ import MagneticButton from "@/components/motion/MagneticButton";
 
 const slides = [
   {
-    bgClass: "bg-gradient-to-br from-[#0a0a0a] to-[#1a1a1a]",
+    // warm red → orange (fresh & hot)
+    bgClass: "bg-gradient-to-br from-[#3a0d05] via-[#a52c12] to-[#e8691d]",
+    glow: "radial-gradient(circle at 28% 38%, rgba(255,186,92,0.30), transparent 60%)",
     subtitle: {
-      mn: "FAN EDITION",
-      en: "FAN EDITION",
-      ko: "FAN EDITION",
+      mn: "ШИНЭХЭН & ХАЛУУН",
+      en: "FRESH & HOT",
+      ko: "신선하고 뜨겁게",
     },
     title: {
-      mn: "Өдөр бүрийн спорт загвар",
-      en: "Everyday Performance Wear",
-      ko: "데일리 퍼포먼스 웨어",
+      mn: "Дуртай хоолоо гэрээрээ",
+      en: "Your favorites, delivered hot",
+      ko: "좋아하는 음식을 집까지",
     },
   },
   {
-    bgClass: "bg-gradient-to-r from-[#0a0a0a] to-[#1a1a1a]",
+    // charcoal → amber (fast delivery)
+    bgClass: "bg-gradient-to-r from-[#1c1206] via-[#804114] to-[#e79127]",
+    glow: "radial-gradient(circle at 70% 45%, rgba(255,205,110,0.28), transparent 60%)",
     subtitle: {
-      mn: "Fan Edition",
-      en: "Fan Edition",
-      ko: "팬 에디션",
+      mn: "ШУУРХАЙ ХҮРГЭЛТ",
+      en: "FAST DELIVERY",
+      ko: "빠른 배송",
     },
     title: {
-      mn: "Номад Эдж Про Жерси",
-      en: "Nomad Edge Pro Jersey",
-      ko: "노마드 엣지 프로 저지",
+      mn: "Захиалаад, хурдхан хүлээж ав",
+      en: "Order now, get it fast",
+      ko: "지금 주문하고 빠르게 받기",
     },
   },
   {
-    bgClass: "bg-gradient-to-tr from-[#0a0a0a] to-[#1a1a1a]",
+    // maroon → coral (today's favorites)
+    bgClass: "bg-gradient-to-tr from-[#2a0a0f] via-[#93283a] to-[#e86f4c]",
+    glow: "radial-gradient(circle at 35% 55%, rgba(255,160,120,0.30), transparent 60%)",
     subtitle: {
-      mn: "Бестселлер багц",
-      en: "Best Seller Picks",
-      ko: "베스트셀러 셀렉션",
+      mn: "ӨНӨӨДРИЙН ОНЦЛОХ",
+      en: "TODAY'S PICKS",
+      ko: "오늘의 추천",
     },
     title: {
-      mn: "Шууд захиал, хурдан хүлээж ав",
-      en: "Order Fast, Delivered Fast",
-      ko: "빠르게 주문하고 빠르게 받으세요",
+      mn: "Хамгийн эрэлттэй амтат хоол",
+      en: "Today's most-loved dishes",
+      ko: "가장 사랑받는 요리",
     },
   },
 ];
 
-// Split text into characters, each animated individually
+// Reveal per WORD (each word's letters animate together but never break
+// mid-word), so long Cyrillic titles wrap cleanly instead of stacking
+// one letter per line on narrow screens.
 function CharReveal({ text, delay = 0 }: { text: string; delay?: number }) {
-  const chars = text.split("");
+  const words = text.split(" ");
+  let charIndex = 0;
+
   return (
-    <span className="inline-flex flex-wrap overflow-hidden">
-      {chars.map((char, i) => (
-        <span key={i} className="overflow-hidden inline-block">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%", opacity: 0 }}
-            animate={{ y: "0%", opacity: 1 }}
-            transition={{
-              duration: 0.5,
-              delay: delay + i * 0.03,
-              ease: [0.25, 0.46, 0.45, 0.94] as any,
-            }}
-          >
-            {char === " " ? "\u00a0" : char}
-          </motion.span>
-        </span>
-      ))}
+    <span className="inline">
+      {words.map((word, wi) => {
+        const chars = word.split("");
+        const wordEl = (
+          <span className="inline-flex overflow-hidden whitespace-nowrap align-bottom">
+            {chars.map((char, ci) => {
+              const idx = charIndex++;
+              return (
+                <span key={ci} className="overflow-hidden inline-block">
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: "110%", opacity: 0 }}
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: delay + idx * 0.03,
+                      ease: [0.25, 0.46, 0.45, 0.94] as any,
+                    }}
+                  >
+                    {char}
+                  </motion.span>
+                </span>
+              );
+            })}
+          </span>
+        );
+
+        return (
+          <Fragment key={wi}>
+            {wordEl}
+            {wi < words.length - 1 ? " " : ""}
+          </Fragment>
+        );
+      })}
     </span>
   );
 }
@@ -103,13 +130,19 @@ export function HeroCarousel() {
           exit={{ opacity: 0, scale: 0.98 }}
           transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] as any }}
         >
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
+          {/* Soft warm spotlight for depth */}
+          <div
+            className="absolute inset-0"
+            style={{ background: slides[active].glow }}
+          />
+
+          {/* Legibility overlay behind the text */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
 
           {/* Text overlay */}
-          <div className="absolute left-8 md:left-16 bottom-20 max-w-xs md:max-w-lg">
+          <div className="absolute left-8 md:left-16 bottom-20 max-w-[85%] md:max-w-lg">
             <motion.p
-              className="text-white/60 text-xs md:text-sm uppercase tracking-[0.2em] mb-3 font-medium"
+              className="text-white/70 text-xs md:text-sm uppercase tracking-[0.2em] mb-3 font-semibold"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
@@ -118,7 +151,7 @@ export function HeroCarousel() {
                 slides[active].subtitle.mn}
             </motion.p>
 
-            <h2 className="text-white text-4xl md:text-5xl font-black leading-tight mb-6 tracking-tight">
+            <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-6 tracking-tight">
               <CharReveal
                 text={
                   slides[active].title[locale as "mn" | "en" | "ko"] ??
@@ -136,8 +169,8 @@ export function HeroCarousel() {
               <MagneticButton strength={0.3}>
                 <Link
                   href={`/${locale}/category/all`}
-                  className="inline-flex items-center px-8 py-3 rounded-full border border-white/70 text-white text-sm font-semibold
-                    hover:bg-white hover:text-black transition-all duration-300 tracking-wide"
+                  className="inline-flex items-center px-8 py-3 rounded-full bg-white text-black text-sm font-semibold
+                    hover:bg-white/90 transition-all duration-300 tracking-wide shadow-lg"
                 >
                   {t("shop_now")}
                 </Link>

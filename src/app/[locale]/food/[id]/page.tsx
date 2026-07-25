@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { use, useEffect, useState } from "react";
 import { notFound } from "next/navigation";
 import { FoodType } from "@/type/type";
@@ -13,7 +14,7 @@ import { sanitizeCategory, sanitizeFood, sanitizeFoodList } from "@/utils/catalo
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
 
 async function getFood(id: string): Promise<FoodType | null> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/food/${id}`, {
+  const res = await fetch(`${API_BASE_URL}/food/${id}`, {
     cache: "no-store",
   });
 
@@ -47,7 +48,7 @@ export default function FoodDetailPage({
       if (!data) notFound();
       setFood(data);
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/food`, {
+      const res = await fetch(`${API_BASE_URL}/food`, {
         cache: "no-store",
       });
       const all = await res.json();

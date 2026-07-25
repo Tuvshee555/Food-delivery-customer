@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import axios from "axios";
@@ -44,7 +45,7 @@ export default function BankTransferPage() {
     const fetchOrder = async () => {
       try {
         const res = await axios.get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/order/${orderId}`,
+          `${API_BASE_URL}/order/${orderId}`,
           { headers: { Authorization: `Bearer ${token}` } },
         );
 

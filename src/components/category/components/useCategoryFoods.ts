@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { FoodType } from "@/type/type";
 import { useI18n } from "@/components/i18n/ClientI18nProvider";
@@ -104,7 +105,7 @@ export function useCategoryLogic(id: string) {
         // virtual categories
         if (["all", "featured", "discounted", "bestseller"].includes(id)) {
           const res = await fetch(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/food`,
+            `${API_BASE_URL}/food`,
             { signal: controller.signal },
           );
           const data = await res.json();
@@ -114,7 +115,7 @@ export function useCategoryLogic(id: string) {
 
         // real category
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/category/${id}/foods-tree`,
+          `${API_BASE_URL}/category/${id}/foods-tree`,
           { signal: controller.signal },
         );
         const json = await res.json();

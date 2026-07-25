@@ -3,6 +3,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { api } from "@/lib/api";
 
 type AIItem = {
   id: string;
@@ -33,16 +34,18 @@ export const AIChat = () => {
     setLoading(true);
 
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/ai/ai-chat`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: input }),
-        },
-      );
+      // Send recent turns so the backend's conversation memory can work.
+      const history = [...messages, userMsg].slice(-6).map((msg) => ({
+        role: msg.role,
+        text: msg.text,
+      }));
 
-      const data = await res.json();
+      const res = await api.post(`/ai/ai-chat`, {
+        message: input,
+        history,
+      });
+
+      const data = res.data;
 
       setMessages((m) => [
         ...m,

@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -33,7 +34,7 @@ export const SearchDialog = () => {
     (async () => {
       try {
         setLoading(true);
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/food`);
+        const res = await fetch(`${API_BASE_URL}/food`);
         const data = await res.json();
         if (Array.isArray(data)) setAllFoods(sanitizeFoodList(data));
       } finally {

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { API_BASE_URL } from "@/lib/api";
 import { guestLogin } from "@/app/[locale]/sign-in/components/helpers";
 import { toast } from "sonner";
 
@@ -23,7 +24,7 @@ export const handleGuestLogin = async (
   localStorage.setItem("guest", "true");
 
   try {
-    await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/guest`, {
+    await fetch(`${API_BASE_URL}/user/guest`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ guestId }),

@@ -13,6 +13,11 @@ const nextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "media-service.tuvshee894.workers.dev",
+        pathname: "/**",
+      },
     ],
   },
 };
